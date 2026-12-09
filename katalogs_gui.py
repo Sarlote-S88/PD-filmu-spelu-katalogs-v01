@@ -18,17 +18,45 @@ katalogs = [
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
-    for ieraksts in katalogs:
-        teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
+
+    for numurs, ieraksts in enumerate(katalogs, start=1): #enumerate () funkcija atgriež katram ievadītajam vērtību un indeksu, start=1 nozīmē, ka skaitīšana sākas no 1
+
+#numurs saglabā indeksu
+#ieraksts saglabā vērtību
+
+        teksts = (
+            f"{numurs}. {ieraksts['nosaukums']} |"
+            f"{ieraksts['tips']} |"
+            f"{ieraksts['zanrs']} |"
+            f"{ieraksts['vertejums']}/10 |"
+            f"{ieraksts['statuss']}"
+        )
+
         saraksta_logs.insert(tk.END, teksts)
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get()
-    t = ievade_tips.get()
+    t = tips_var.get()
     z = ievade_zanrs.get()
-    v = int(ievade_vertejums.get())
-    s = ievade_statuss.get()
+    v = ievade_vertejums.get()
+    s = statuss_var.get()
 
+    #pārliecināsies, ka visi lauki ir aizpildīti
+    if n.strip() == "" or z.strip() == "" or v.strip() == "": #ja nosaukums, žanrs vai vērtējums ir tukšs, tad parādās showerror kastīte ar X un šo tekstu
+        messagebox.showerror("Kļūda", "Lūdzu, aizpildi visus laukus!")
+        return
+
+    try: #šis pārliecinās, ka vērtējums ir skaitlis
+        v=int(v)
+    except ValueError:
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt veselam skaitlim!") #parādās showerror kastīte ar X un šo tekstu
+        return
+
+    if v < 0 or v > 10: #pārbauda vai vērtējums ir no 0 līdz 10
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt skaitlim no 0 līdz 10!")
+        return
+
+#ieraktu pievieno katalogam
     katalogs.append({
         "nosaukums": n,
         "tips": t,
@@ -38,11 +66,16 @@ def pievienot_ierakstu():
     })
 
     ievade_nosaukums.delete(0, tk.END)
-    ievade_tips.delete(0, tk.END)
     ievade_zanrs.delete(0, tk.END)
     ievade_vertejums.delete(0, tk.END)
-    ievade_statuss.delete(0, tk.END)
+
+    tips_var.set("Filma")
+    statuss_var.set("Plānots")
+
     atjaunot_sarakstu()
+
+    messagebox.showinfo("Veiksmīgi", "Ieraksts pievienots katalogam!")
+
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.2")
@@ -89,6 +122,12 @@ saraksta_logs.pack(pady=5)
 
 #Ievade
 
+tips_var = tk.StringVar() #stringvar ir tkinter funkcija kas ļauj saglabāt vērtību ko ievada un to var izmantot lai saņemtu šo vērtību vēlāk
+tips_var.set("Filma")#set izvelas default opciju kas te ir filma
+
+statuss_var = tk.StringVar()
+statuss_var.set("Plānots")
+
 formas_ramis = tk.Frame(logs, bg="#B56576")
 formas_ramis.pack(pady=15)
 
@@ -102,10 +141,15 @@ ievade_nosaukums.grid(row=0, column=1, padx=8, pady=4)
 
 tk.Label(
     formas_ramis,
-    text="Tips (Filma/Spēle):",
+    text="Tips",
     bg="#EAAC8B").grid(row=1, column=0, sticky="w", padx=8, pady=4)
 
-ievade_tips = tk.Entry(formas_ramis, width=28)
+ievade_tips = tk.OptionMenu( #tips filma vai spele tagad ir options, starp tiem jāizvēlas
+    formas_ramis,
+    tips_var,
+    "Filma",
+    "Spēle")
+
 ievade_tips.grid(row=1, column=1, padx=8, pady=4)
 
 tk.Label(
@@ -130,7 +174,12 @@ tk.Label(formas_ramis,
         bg="#EAAC8B"
     ).grid(row=4, column=0, sticky="w", padx=8, pady=4)
 
-ievade_statuss = tk.Entry(formas_ramis, width=28)
+ievade_statuss = tk.OptionMenu(
+    formas_ramis,
+    statuss_var,
+    "Pabeigts",
+    "Plānots")
+
 ievade_statuss.grid(row=4, column=1, padx=8, pady=4)
 
 #Poga

@@ -40,5 +40,6 @@ while True:
         s = input("statuss: ")
         katalogs.append({"nosaukums": n, "tips": t, "zanrs": z, "vertejums": v, "statuss": s})
         console.print("[green]ok[/green]")
+        
     elif x == "3":
         break
