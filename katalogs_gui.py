@@ -1,6 +1,5 @@
 # Filmu un spēļu katalogs v0.1 (B variants - Tkinter)
 import tkinter as tk
-from tkinter import messagebox, ttk
 
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
@@ -11,20 +10,11 @@ katalogs = [
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
-    tikai_planoti = filtra_var.get()  
-
-    for nr, ieraksts in enumerate(piemera_dati, start=1):
-        if tikai_planoti and ieraksts["statuss"] != "Plānots":
-            continue  
-
-        teksts = f"{nr}. {ieraksts['nosaukums']} ({ieraksts['tips']}) — [{ieraksts['statuss']}]"
+    for ieraksts in katalogs:
+        teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
         saraksta_logs.insert(tk.END, teksts)
 
-
 def pievienot_ierakstu():
-    nosaukums = ievade_nosaukums.get().strip()  # .strip() noņem liekās atstarpes
-        tips = tips_var.get()                       # Nolasa OptionMenu (StringVar)
-        statuss = statuss_combobox.get()
     n = ievade_nosaukums.get()
     t = ievade_tips.get()
     z = ievade_zanrs.get()
@@ -45,30 +35,6 @@ def pievienot_ierakstu():
     ievade_vertejums.delete(0, tk.END)
     ievade_statuss.delete(0, tk.END)
     atjaunot_sarakstu()
-
-logs = tk.Tk()
-logs.title("Tkinter (interaktīvs paraugs)")
-logs.geometry("560x500")
-logs.configure(bg="#9AADC0")
-logs.resizable(False, False)
-
-
-virsraksts = tk.Label(
-    logs,
-    text="Tkinter",
-    font=("Arial", 15, "bold"),
-    bg="#3862A1",
-    fg="white",
-    pady=10
-)
-virsraksts.pack(fill=tk.X)
-
-formas_ramis = tk.Frame(logs, bg="#b9c8d8")
-formas_ramis.pack(pady=12)
-
-tk.Label(formas_ramis, text="Nosaukums (Entry):", bg="#f0f4f8", font=("Arial", 10, "bold")).grid(
-    row=0, column=0, sticky="w", padx=8, pady=4
-)
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.1")
