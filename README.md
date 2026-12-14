@@ -19,4 +19,7 @@ TODO: pievieno īsu lietotāja ceļvedi.
 TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
 
 ## Licence
-Nav norādīta.
+Es izvēlējos MIT licenci, jo vēlējos vairāk brīvību pār savu kodu un nevēlējos uztraukties par kāda nosacījuma netīšu pārkāpi vai pirmkoda norādīšanu.
+
+## Datu drošība
+Mana programma nevāc personas datus un neprasa no lietotāja personīgu informāciju, nav rādīti ne foto, ne kontakti un netiek turētas paroles vai slepenās atslēgas.
