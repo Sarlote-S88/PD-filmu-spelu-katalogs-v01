@@ -16,10 +16,32 @@ def augstakais_vert():
     for vert in katalogs:
         if vert["vertejums"]>augstakais:
             augstakais = vert["vertejums"]
+
+    augst_vert = ""
+
+    for vert in katalogs:
+        if vert["vertejums"]==augstakais:
+            augst_vert += (
+                f"Augstakais vertejums: {vert['nosaukums']} | {vert['vertejums']}\n"
+            )
+
+    messagebox.showinfo("Augstākais vērtējums filmai/spēlei", augst_vert)
     return augstakais
+            
+
+def meklet_sarakst():
+    m = ievade_meklet.get().strip()
+
+    for m in katalogs:
+        if m.lower() in meklet["nosaukums"].lower():
+            #aaa
+
+    if m ==" ":
+        messagebox.showerror("Kļūda", "Meklēšanas lauks nedrīkst būt tukšs!")
+        return
+    
 
 
-#def meklet_sarakst():
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
@@ -45,6 +67,7 @@ def pievienot_ierakstu():
     z = ievade_zanrs.get()
     v = ievade_vertejums.get()
     s = statuss_var.get()
+
 
     #pārliecināsies, ka visi lauki ir aizpildīti
     if n.strip() == "" or z.strip() == "" or v.strip() == "": #ja nosaukums, žanrs vai vērtējums ir tukšs, tad parādās showerror kastīte ar X un šo tekstu
@@ -179,6 +202,9 @@ tk.Label(formas_ramis,
         bg="#EAAC8B"
     ).grid(row=4, column=0, sticky="w", padx=8, pady=4)
 
+ievade_meklet = tk.Entry(formas_ramis, width=28)
+ievade_meklet.grid(row=5, column=1, padx=8, pady=4)
+
 tk.Label(formas_ramis,
         text="Meklet: ",
         bg="#EAAC8B"
@@ -204,6 +230,14 @@ tk.Button(
     font=("Arial", 10, "bold"),
     width=15,
     command=pievienot_ierakstu).grid(row=0, column=0, padx=8, pady=6)
+tk.Button(
+    pogu_ramis,
+    text="Augstākais vērtējums",
+    bg="#394f74",
+    fg="white",
+    font=("Arial", 10, "bold"),
+    width=20,
+    command=augstakais_vert).grid(row=0, column=1, padx=8, pady=6)
 
 
 atjaunot_sarakstu()
