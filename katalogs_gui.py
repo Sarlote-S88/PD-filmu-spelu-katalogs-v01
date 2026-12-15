@@ -31,17 +31,22 @@ def augstakais_vert():
 
 def meklet_sarakst():
     m = ievade_meklet.get().strip()
-
-    for m in katalogs:
-        if m.lower() in meklet["nosaukums"].lower():
-            #aaa
-
-    if m ==" ":
+    if m =="":
         messagebox.showerror("Kļūda", "Meklēšanas lauks nedrīkst būt tukšs!")
         return
     
+    rezultati = ""
 
+    for ieraksts in katalogs: #atrod tos kas sakrīt ar to, kas katalogā
+        if m.lower() in ieraksts["nosaukums"].lower(): #ja meklētais ir starp ieraksta nosaukumu
+            rezultati += f"{ieraksts['nosaukums']} | {ieraksts['tips']} | {ieraksts['zanrs']} | {ieraksts['vertejums']}/10 | {ieraksts['statuss']}\n" #to pievieno kā vienu no rezultātiem
+            
+    if rezultati =="":#ja rezultāti tukši
+        messagebox.showinfo("Meklēšanas rezultāts", f"Nekas netika atrasts ar nosaukumu: {m}")
 
+    else: #savādāk, ja ir, tad parāda visus rezultātus
+        messagebox.showinfo("Meklēšanas rezultāts", f"Atrasts:\n{rezultati}")
+    
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
@@ -107,7 +112,7 @@ def pievienot_ierakstu():
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.2")
-logs.geometry("520x600") #loga izmērs
+logs.geometry("560x670") #loga izmērs
 logs.config(bg="#6D597A") #loga fona krāsa. config ir funkcija, kas ļauj mainīt loga parametrus
 
 virsraksts = tk.Label( #label ir funkcija, kas rada tekstu logā, logs norāda kur ielikt label
@@ -128,7 +133,7 @@ virsraksts.pack(fill=tk.X) #fill=tk.X izstiepj pa visu loga platumu
 
 #Saraksts
 saraksta_ramis = tk.Frame(logs, bg="#B56576")
-saraksta_ramis.pack(pady=8)
+saraksta_ramis.pack(pady=8) #pack norāda kur likt rāmīti, pady norāda attālumu no augšas un apakšas
 
 tk.Label(
     
@@ -147,6 +152,24 @@ saraksta_logs = tk.Listbox(
 )
 
 saraksta_logs.pack(pady=5)
+
+meklet_ramis = tk.Frame(logs, bg="#B56576")
+meklet_ramis.pack(pady=8)
+
+tk.Label(
+    meklet_ramis,
+        text="Ieraksti filmas/spēles vārdu: ",
+        bg="#EAAC8B"
+    ).pack(pady=4)
+
+ievade_meklet = tk.Entry(
+    meklet_ramis,
+    width= 28,
+    bg="#FFFFFF"
+    ) #tk.Entry() izveido vienu rindiņu, kur var ievadīt tekstu.
+
+ievade_meklet.pack(side=tk.LEFT, padx=7, pady=4) #x for x koord, y for y koord, paradīsies no keisās puses
+
 
 #Ievade
 
@@ -202,13 +225,6 @@ tk.Label(formas_ramis,
         bg="#EAAC8B"
     ).grid(row=4, column=0, sticky="w", padx=8, pady=4)
 
-ievade_meklet = tk.Entry(formas_ramis, width=28)
-ievade_meklet.grid(row=5, column=1, padx=8, pady=4)
-
-tk.Label(formas_ramis,
-        text="Meklet: ",
-        bg="#EAAC8B"
-    ).grid(row=5, column=0, sticky="w", padx=8, pady=4)
 
 ievade_statuss = tk.OptionMenu(
     formas_ramis,
@@ -230,15 +246,24 @@ tk.Button(
     font=("Arial", 10, "bold"),
     width=15,
     command=pievienot_ierakstu).grid(row=0, column=0, padx=8, pady=6)
+
 tk.Button(
     pogu_ramis,
     text="Augstākais vērtējums",
-    bg="#394f74",
+    bg="#355070",
     fg="white",
     font=("Arial", 10, "bold"),
     width=20,
     command=augstakais_vert).grid(row=0, column=1, padx=8, pady=6)
 
+tk.Button(
+    meklet_ramis,
+    text="Meklēt",
+    bg="#6D597A",
+    fg="white",
+    font=("Arial", 10, "bold"),
+    width=15,
+    command=meklet_sarakst).pack(padx=7, pady=4)
 
 atjaunot_sarakstu()
 logs.mainloop()
