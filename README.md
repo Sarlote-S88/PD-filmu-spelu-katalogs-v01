@@ -23,4 +23,8 @@ MI rīks (ChatGPT) izmantots, lai ģenerētu idejas. Izmantots, lai pārbaudītu
 Es izvēlējos MIT licenci, jo vēlējos vairāk brīvību pār savu kodu un nevēlējos uztraukties par kāda nosacījuma netīšu pārkāpi vai pirmkoda norādīšanu.
 
 ## Datu drošība
+<<<<<<< HEAD
 Mana programma nevāc personas datus un neprasa no lietotāja personīgu informāciju, nav rādīti ne foto, ne kontakti un netiek turētas paroles vai slepenās atslēgas.
+=======
+Mana programma nevāc personas datus un neprasa no lietotāja personīgu informāciju, nav rādīti ne foto, ne kontakti un netiek turētas paroles vai slepenās atslēgas.
+>>>>>>> 38386fc8a76cec935cc8927ceaa65fb761f1c3e3
