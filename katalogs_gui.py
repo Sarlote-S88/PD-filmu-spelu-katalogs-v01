@@ -10,9 +10,14 @@ katalogs = [
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
 
-#def parbaudse():
 
-#def augstakais_vert():
+def augstakais_vert():
+    augstakais = 0
+    for vert in katalogs:
+        if vert["vertejums"]>augstakais:
+            augstakais = vert["vertejums"]
+    return augstakais
+
 
 #def meklet_sarakst():
 
@@ -173,6 +178,11 @@ tk.Label(formas_ramis,
         text="Statuss (Pabeigts/Plānots):",
         bg="#EAAC8B"
     ).grid(row=4, column=0, sticky="w", padx=8, pady=4)
+
+tk.Label(formas_ramis,
+        text="Meklet: ",
+        bg="#EAAC8B"
+    ).grid(row=5, column=0, sticky="w", padx=8, pady=4)
 
 ievade_statuss = tk.OptionMenu(
     formas_ramis,
