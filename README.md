@@ -10,6 +10,7 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 - TODO: pievieno savas 2–3 plānotās funkcijas.
 1. funkcija, kas atrod filmu vai spēli pēc augstākā vērtējuma. def augstakais_vert()
 2. Funkcija, kas ļauj atrast filmu vai spēli pēc nosaukuma. def meklet_sarakst()
+3. funkcija, kas aprēķina visu spēļu un filmu vidējo vērtējumu un kopējo ierakstu skaitu. def vid_vert()
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.
